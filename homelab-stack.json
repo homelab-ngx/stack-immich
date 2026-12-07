@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 13,
   "name": "immich",
   "nixpkgs": "nixos-unstable",
   "icon": "immich",
@@ -60,7 +60,8 @@
   "services": [
     {
       "unit": "immich-server.service",
-      "icon": "immich"
+      "icon": "immich",
+      "package": "config.services.immich.package"
     },
     {
       "unit": "immich-machine-learning.service",
