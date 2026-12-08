@@ -28,6 +28,14 @@ yourself and give it an owner nothing else uses.
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
+Immich self-hosted photo and video library with machine learning.
+
+## Services
+
+- [Immich](https://immich.app) (`immich-server.service`): Self-hosted photo and video management.
+- [Immich Machine Learning](https://immich.app) (`immich-machine-learning.service`): CLIP smart search and facial recognition for Immich.
+- [PostgreSQL](https://www.postgresql.org) (`postgresql.service`)
+
 ## Grants
 
 You approve each of these before the stack starts.
@@ -62,7 +70,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `postgresql.service` is active.
 - Port 2283 answers at `/api/server/ping`.
 
-Manifest version 1.0, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
