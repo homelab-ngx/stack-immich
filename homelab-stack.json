@@ -1,12 +1,26 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "immich",
+  "description": "Immich self-hosted photo and video library with machine learning.",
   "nixpkgs": "nixos-unstable",
   "services": [
-    { "unit": "immich-server.service", "icon": "immich", "package": "config.services.immich.package" },
-    { "unit": "immich-machine-learning.service", "icon": "immich" },
-    { "unit": "postgresql.service" }
+    {
+      "unit": "immich-server.service",
+      "label": "Immich",
+      "description": "Self-hosted photo and video management.",
+      "upstream": "https://immich.app",
+      "icon": "immich",
+      "package": "config.services.immich.package"
+    },
+    {
+      "unit": "immich-machine-learning.service",
+      "label": "Immich Machine Learning",
+      "description": "CLIP smart search and facial recognition for Immich.",
+      "upstream": "https://immich.app",
+      "icon": "immich"
+    },
+    { "unit": "postgresql.service", "label": "PostgreSQL", "upstream": "https://www.postgresql.org" }
   ],
   "grants": {
     "routes": [{ "host": "immich", "port": 2283, "max_body": "50GB" }],
